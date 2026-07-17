@@ -1,0 +1,1669 @@
+/* =============================================
+   Clustova Commerce - Admin Stylesheet v2.0
+   Flat Design System - Violet Identity
+   ============================================= */
+
+.clustova-commerce {
+	--cc-bg: #faf5ff;
+	--cc-surface: #ffffff;
+	--cc-border: #e9d5ff;
+	--cc-text: #1e1b4b;
+	--cc-muted: #6b7280;
+	--cc-primary: #7c3aed;
+	--cc-primary-hover: #6d28d9;
+	--cc-primary-text: #ffffff;
+	--cc-danger: #dc2626;
+	--cc-danger-bg: #fee2e2;
+	--cc-danger-border: #fca5a5;
+	--cc-danger-hover: #b91c1c;
+	--cc-success: #16a34a;
+	--cc-success-bg: #dcfce7;
+	--cc-success-border: #86efac;
+	--cc-success-hover: #15803d;
+	--cc-warning: #d97706;
+	--cc-warning-bg: #fef3c7;
+	--cc-warning-border: #fcd34d;
+	--cc-info: #6366f1;
+	--cc-info-bg: #eef2ff;
+	--cc-info-border: #a5b4fc;
+	--cc-radius: 0.5rem;
+	--cc-radius-sm: 0.375rem;
+	--cc-radius-lg: 0.75rem;
+	--cc-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+	--cc-transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.clustova-commerce.cc-page {
+	max-width: 1200px;
+	font-family: var(--cc-font-sans);
+	color: var(--cc-text);
+	margin-top: 20px;
+}
+
+/* =============================================
+   Header
+   ============================================= */
+.clustova-commerce .cc-page-header {
+	margin-bottom: 24px;
+}
+
+.clustova-commerce .cc-page-title {
+	font-size: 1.875rem;
+	font-weight: 700;
+	color: var(--cc-text);
+	margin: 0;
+	line-height: 1.2;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.clustova-commerce .cc-page-title .dashicons {
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+	color: var(--cc-primary);
+}
+
+.clustova-commerce .cc-page-subtitle {
+	margin-top: 0.5rem;
+	color: var(--cc-muted);
+	font-size: 1rem;
+}
+
+/* =============================================
+   Tabs - with Dashicons
+   ============================================= */
+.clustova-commerce .nav-tab-wrapper {
+	border-bottom: 2px solid var(--cc-border);
+	margin-bottom: 24px;
+	padding: 0;
+	display: flex;
+	gap: 4px;
+}
+
+.clustova-commerce .nav-tab {
+	background: transparent;
+	border: none;
+	border-bottom: 3px solid transparent;
+	color: var(--cc-muted);
+	font-weight: 500;
+	padding: 12px 18px;
+	margin: 0 0 -2px 0;
+	font-size: 0.95rem;
+	transition: var(--cc-transition);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	text-decoration: none;
+}
+
+.clustova-commerce .nav-tab .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.clustova-commerce .nav-tab:hover {
+	color: var(--cc-primary);
+}
+
+.clustova-commerce .nav-tab.nav-tab-active {
+	color: var(--cc-primary);
+	border-bottom-color: var(--cc-primary);
+	font-weight: 600;
+}
+
+/* =============================================
+   Cards - Flat Design
+   ============================================= */
+.clustova-commerce .cc-card {
+	background: var(--cc-surface);
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-lg);
+	padding: 24px;
+	margin-bottom: 24px;
+	transition: var(--cc-transition);
+}
+
+.clustova-commerce .cc-card:hover {
+	box-shadow: 0 2px 12px rgba(124, 58, 237, 0.08);
+}
+
+.clustova-commerce .cc-card-header {
+	margin-bottom: 20px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--cc-border);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.clustova-commerce .cc-card-title {
+	font-size: 1.125rem;
+	font-weight: 600;
+	color: var(--cc-text);
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.clustova-commerce .cc-card-title .dashicons {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+	color: var(--cc-primary);
+}
+
+.clustova-commerce .cc-card-desc {
+	margin-top: 4px;
+	color: var(--cc-muted);
+	font-size: 0.875rem;
+}
+
+/* =============================================
+   Grid System
+   ============================================= */
+.clustova-commerce .cc-grid {
+	display: grid;
+	gap: 20px;
+}
+
+.clustova-commerce .cc-grid-2 {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.clustova-commerce .cc-grid-3 {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.clustova-commerce .cc-grid-4 {
+	grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 768px) {
+	.clustova-commerce .cc-grid-2,
+	.clustova-commerce .cc-grid-3,
+	.clustova-commerce .cc-grid-4 {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* =============================================
+   Fields
+   ============================================= */
+.clustova-commerce .cc-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* Buttons placed directly in a column .cc-field (e.g. License Activate/
+   Deactivate) must not stretch to the full field width like inputs do —
+   shrink to content and left-align. */
+.clustova-commerce .cc-field > .button,
+.clustova-commerce .cc-field > button {
+	align-self: flex-start;
+	width: auto;
+}
+
+.clustova-commerce .cc-field label {
+	font-weight: 500;
+	font-size: 0.875rem;
+	color: var(--cc-text);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.clustova-commerce .cc-field label .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	color: var(--cc-muted);
+}
+
+.clustova-commerce input[type="text"],
+.clustova-commerce input[type="password"],
+.clustova-commerce input[type="email"],
+.clustova-commerce input[type="number"],
+.clustova-commerce input[type="url"],
+.clustova-commerce select,
+.clustova-commerce textarea {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	font-size: 0.95rem;
+	font-family: var(--cc-font-sans);
+	color: var(--cc-text);
+	background-color: var(--cc-surface);
+	transition: var(--cc-transition);
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.clustova-commerce input:focus,
+.clustova-commerce select:focus,
+.clustova-commerce textarea:focus {
+	border-color: var(--cc-primary);
+	outline: none;
+}
+
+.clustova-commerce .cc-help {
+	font-size: 0.8rem;
+	color: var(--cc-muted);
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.clustova-commerce .cc-field-error {
+	font-size: 0.8rem;
+	color: var(--cc-danger);
+	margin: 0;
+	min-height: 0;
+	overflow: hidden;
+	transition: all 0.25s ease;
+}
+
+.clustova-commerce .cc-field-error:not(:empty) {
+	min-height: 20px;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Error State */
+.clustova-commerce .cc-field.cc-has-error input,
+.clustova-commerce .cc-field.cc-has-error select,
+.clustova-commerce .cc-field.cc-has-error textarea {
+	border-color: var(--cc-danger);
+}
+
+/* =============================================
+   Buttons - Flat Design
+   ============================================= */
+.clustova-commerce .button,
+.clustova-commerce .button-primary {
+	padding: 10px 20px !important;
+	height: auto !important;
+	font-size: 0.95rem !important;
+	border-radius: var(--cc-radius-sm) !important;
+	font-weight: 500 !important;
+	transition: var(--cc-transition) !important;
+	cursor: pointer;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	line-height: 1.2 !important;
+}
+
+.clustova-commerce .button .dashicons,
+.clustova-commerce .button-primary .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	line-height: 1;
+}
+
+.clustova-commerce .button-primary {
+	background: var(--cc-primary) !important;
+	border-color: var(--cc-primary) !important;
+	color: var(--cc-primary-text) !important;
+}
+
+.clustova-commerce .button-primary:hover,
+.clustova-commerce .button-primary:focus {
+	background: var(--cc-primary-hover) !important;
+	border-color: var(--cc-primary-hover) !important;
+}
+
+.clustova-commerce .button:not(.button-primary) {
+	background: var(--cc-surface) !important;
+	border: 1px solid var(--cc-border) !important;
+	color: var(--cc-text) !important;
+}
+
+.clustova-commerce .button:not(.button-primary):hover {
+	background: var(--cc-bg) !important;
+	border-color: var(--cc-primary) !important;
+	color: var(--cc-primary) !important;
+}
+
+/* Button Variants */
+.clustova-commerce .cc-btn-danger {
+	color: var(--cc-danger) !important;
+	border-color: var(--cc-danger-border) !important;
+}
+
+.clustova-commerce .cc-btn-danger:hover {
+	background: var(--cc-danger-bg) !important;
+	border-color: var(--cc-danger) !important;
+	color: var(--cc-danger-hover) !important;
+}
+
+.clustova-commerce .cc-btn-success {
+	color: var(--cc-success) !important;
+	border-color: var(--cc-success-border) !important;
+}
+
+.clustova-commerce .cc-btn-success:hover {
+	background: var(--cc-success-bg) !important;
+	border-color: var(--cc-success) !important;
+}
+
+/* Button Group */
+.clustova-commerce .cc-btn-group {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+/* Icon-only button */
+.clustova-commerce .cc-btn-icon {
+	padding: 6px 8px !important;
+	min-width: 32px !important;
+	justify-content: center !important;
+}
+
+.clustova-commerce .cc-btn-icon .dashicons {
+	margin: 0;
+}
+
+/* Button Loading State */
+.clustova-commerce .cc-btn-loading {
+	pointer-events: none !important;
+	opacity: 0.85 !important;
+	position: relative !important;
+}
+
+.clustova-commerce .cc-btn-loading .dashicons {
+	animation: cc-spin 0.8s linear infinite;
+}
+
+/* Button Success Flash */
+.clustova-commerce .cc-btn-saved {
+	background: var(--cc-success) !important;
+	border-color: var(--cc-success) !important;
+	color: #fff !important;
+	transition: all 0.3s ease !important;
+}
+
+/* =============================================
+   Notices - Enhanced with Icons
+   ============================================= */
+.clustova-commerce .cc-notices {
+	position: fixed;
+	top: 40px;
+	right: 20px;
+	z-index: 9999;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	pointer-events: none;
+}
+
+.clustova-commerce .notice {
+	background: var(--cc-surface);
+	border: 1px solid var(--cc-border);
+	padding: 12px 16px;
+	border-radius: var(--cc-radius);
+	margin: 0 0 16px 0;
+}
+
+.clustova-commerce .notice p {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+.clustova-commerce .notice .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+.clustova-commerce .notice-success {
+	border-left: 4px solid var(--cc-success);
+}
+
+.clustova-commerce .notice-success .dashicons {
+	color: var(--cc-success);
+}
+
+.clustova-commerce .notice-error {
+	border-left: 4px solid var(--cc-danger);
+}
+
+.clustova-commerce .notice-error .dashicons {
+	color: var(--cc-danger);
+}
+
+.clustova-commerce .notice-warning {
+	border-left: 4px solid var(--cc-warning);
+}
+
+.clustova-commerce .notice-warning .dashicons {
+	color: var(--cc-warning);
+}
+
+.clustova-commerce .notice-info {
+	border-left: 4px solid var(--cc-info);
+}
+
+.clustova-commerce .notice-info .dashicons {
+	color: var(--cc-info);
+}
+
+.clustova-commerce .notice.inline {
+	margin: 0;
+}
+
+/* =============================================
+   Badges - Flat Design
+   ============================================= */
+.clustova-commerce .cc-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-transform: capitalize;
+}
+
+.clustova-commerce .cc-badge .dashicons {
+	font-size: 12px;
+	width: 12px;
+	height: 12px;
+}
+
+/* Issue chips on the GEO Health table hold full sentences, so they must NOT
+   inherit the badge's text-transform: capitalize (which Title-Cases sentences).
+   Pill look is kept, but text reads as normal sentence case and may wrap. */
+.clustova-commerce .cc-issue-chip {
+	display: inline-block;
+	margin: 0 4px 4px 0;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	line-height: 1.35;
+	text-transform: none;
+	background: var(--cc-bg);
+	color: var(--cc-text);
+	border: 1px solid var(--cc-border);
+}
+
+.clustova-commerce .cc-badge-success {
+	background: var(--cc-success-bg);
+	color: #166534;
+	border: 1px solid var(--cc-success-border);
+}
+
+.clustova-commerce .cc-badge-warning {
+	background: var(--cc-warning-bg);
+	color: #92400e;
+	border: 1px solid var(--cc-warning-border);
+}
+
+.clustova-commerce .cc-badge-danger {
+	background: var(--cc-danger-bg);
+	color: #991b1b;
+	border: 1px solid var(--cc-danger-border);
+}
+
+.clustova-commerce .cc-badge-info {
+	background: var(--cc-info-bg);
+	color: #3730a3;
+	border: 1px solid var(--cc-info-border);
+}
+
+.clustova-commerce .cc-badge-muted {
+	background: #f1f5f9;
+	color: #94a3b8;
+	border: 1px solid #e2e8f0;
+}
+
+/* Grade badges */
+.clustova-commerce .cc-badge-a {
+	background: var(--cc-success-bg);
+	color: #166534;
+	border: 1px solid var(--cc-success-border);
+}
+
+.clustova-commerce .cc-badge-b {
+	background: var(--cc-info-bg);
+	color: #3730a3;
+	border: 1px solid var(--cc-info-border);
+}
+
+.clustova-commerce .cc-badge-c {
+	background: var(--cc-warning-bg);
+	color: #92400e;
+	border: 1px solid var(--cc-warning-border);
+}
+
+.clustova-commerce .cc-badge-d {
+	background: #fff7ed;
+	color: #9a3412;
+	border: 1px solid #fdba74;
+}
+
+.clustova-commerce .cc-badge-f {
+	background: var(--cc-danger-bg);
+	color: #991b1b;
+	border: 1px solid var(--cc-danger-border);
+}
+
+.clustova-commerce .cc-badge-active {
+	background: var(--cc-success-bg);
+	color: #166534;
+	border: 1px solid var(--cc-success-border);
+}
+
+.clustova-commerce .cc-badge-inactive {
+	background: var(--cc-danger-bg);
+	color: #991b1b;
+	border: 1px solid var(--cc-danger-border);
+}
+
+.clustova-commerce .cc-badge-pending {
+	background: var(--cc-warning-bg);
+	color: #92400e;
+	border: 1px solid var(--cc-warning-border);
+}
+
+.clustova-commerce .cc-badge-processing {
+	background: #dbeafe;
+	color: #1e40af;
+	border: 1px solid #93c5fd;
+}
+
+.clustova-commerce .cc-badge-processing .dashicons {
+	animation: cc-spin 1s linear infinite;
+}
+
+.clustova-commerce .cc-badge-completed {
+	background: var(--cc-success-bg);
+	color: #166534;
+	border: 1px solid var(--cc-success-border);
+}
+
+.clustova-commerce .cc-badge-failed {
+	background: var(--cc-danger-bg);
+	color: #991b1b;
+	border: 1px solid var(--cc-danger-border);
+}
+
+.clustova-commerce .cc-badge-cancelled {
+	background: #f1f5f9;
+	color: #475569;
+	border: 1px solid #cbd5e1;
+}
+
+.clustova-commerce .cc-badge-neutral {
+	background: #f1f5f9;
+	color: #475569;
+	border: 1px solid #cbd5e1;
+}
+
+/* =============================================
+   Tables - Polished
+   ============================================= */
+.clustova-commerce .wp-list-table {
+	border: none;
+}
+
+.clustova-commerce .widefat {
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius);
+	overflow: hidden;
+	border-spacing: 0;
+}
+
+.clustova-commerce .widefat thead th {
+	background: var(--cc-bg);
+	color: var(--cc-text);
+	font-weight: 600;
+	border-bottom: 2px solid var(--cc-border);
+	padding: 12px 16px;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.025em;
+}
+
+.clustova-commerce .widefat td {
+	padding: 12px 16px;
+	color: var(--cc-text);
+	vertical-align: middle;
+}
+
+.clustova-commerce .widefat tbody tr {
+	transition: var(--cc-transition);
+}
+
+.clustova-commerce .widefat tbody tr:hover td {
+	background: var(--cc-bg);
+}
+
+.clustova-commerce .cc-table-actions {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.clustova-commerce .cc-table-scroll {
+	overflow-x: auto;
+	margin-top: 16px;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius);
+}
+
+.clustova-commerce .cc-table-scroll table {
+	min-width: 800px;
+}
+
+.clustova-commerce .cc-table-scroll table th,
+.clustova-commerce .cc-table-scroll table td {
+	white-space: nowrap;
+}
+
+/* =============================================
+   Stat Cards / Chips — Dashboard metric grid
+   ============================================= */
+.clustova-commerce .cc-stat-strip {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: stretch;
+	margin-bottom: 24px;
+}
+
+.clustova-commerce .cc-stat-chip {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 20px;
+	background: var(--cc-surface);
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius);
+	flex: 1;
+	min-width: 180px;
+	transition: var(--cc-transition);
+}
+
+.clustova-commerce .cc-stat-chip:hover {
+	box-shadow: 0 2px 12px rgba(124, 58, 237, 0.08);
+	transform: translateY(-1px);
+}
+
+.clustova-commerce .cc-stat-chip .dashicons {
+	font-size: 32px;
+	width: 32px;
+	height: 32px;
+	color: var(--cc-primary);
+	flex-shrink: 0;
+}
+
+.clustova-commerce .cc-stat-content {
+	flex: 1;
+}
+
+.clustova-commerce .cc-stat-chip .cc-stat-label {
+	margin: 0;
+	font-size: 0.8rem;
+	color: var(--cc-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.clustova-commerce .cc-stat-chip .cc-stat-value {
+	margin: 4px 0 0;
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--cc-text);
+}
+
+/* =============================================
+   Dashboard React mount card
+   ============================================= */
+.clustova-commerce .cc-dashboard-mount {
+	min-height: 200px;
+}
+
+/* =============================================
+   Forms inside cards
+   ============================================= */
+.clustova-commerce .cc-card .form-table {
+	margin-top: 0;
+	width: 100%;
+	/* Fixed layout so long <select> options or masked-key strings can't widen
+	   the table past the card and push fields outside it. */
+	table-layout: fixed;
+}
+
+.clustova-commerce .cc-card .form-table th {
+	padding: 12px 10px 12px 0;
+	width: 200px;
+	box-sizing: border-box;
+	word-break: break-word;
+}
+
+.clustova-commerce .cc-card .form-table td {
+	padding: 12px 10px;
+	box-sizing: border-box;
+	word-break: break-word;
+}
+
+/* Keep every control inside its cell regardless of intrinsic content width. */
+.clustova-commerce .cc-card .form-table td input,
+.clustova-commerce .cc-card .form-table td select,
+.clustova-commerce .cc-card .form-table td textarea {
+	max-width: 100%;
+}
+
+/* =============================================
+   Endpoint status
+   ============================================= */
+.clustova-commerce .clustova-status-active {
+	color: #166534;
+}
+
+.clustova-commerce .clustova-status-inactive {
+	color: #991b1b;
+}
+
+/* =============================================
+   Empty State
+   ============================================= */
+.clustova-commerce .cc-empty-state {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--cc-muted);
+}
+
+.clustova-commerce .cc-empty-state .dashicons {
+	font-size: 48px;
+	width: 48px;
+	height: 48px;
+	color: var(--cc-border);
+	margin-bottom: 12px;
+}
+
+.clustova-commerce .cc-empty-state p {
+	font-size: 0.95rem;
+	margin: 0;
+}
+
+/* =============================================
+   Result Success
+   ============================================= */
+.clustova-commerce .cc-result-success {
+	background: var(--cc-success-bg);
+	border: 1px solid var(--cc-success-border);
+	border-radius: var(--cc-radius-sm);
+	padding: 12px 16px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #166534;
+}
+
+.clustova-commerce .cc-result-success .dashicons {
+	color: var(--cc-success);
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.clustova-commerce .cc-notice-info-box {
+	background: var(--cc-info-bg);
+	border: 1px solid var(--cc-info-border);
+	color: #3730a3;
+	padding: 12px 16px;
+	border-radius: var(--cc-radius);
+}
+
+.clustova-commerce .cc-notice-info-box p {
+	margin: 0;
+}
+
+/* =============================================
+   Loading State
+   ============================================= */
+.clustova-commerce .cc-loading {
+	position: relative;
+	pointer-events: none;
+	opacity: 0.7;
+}
+
+.clustova-commerce .cc-loading::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 20px;
+	height: 20px;
+	margin: -10px 0 0 -10px;
+	border: 2px solid var(--cc-primary);
+	border-top-color: transparent;
+	border-radius: 50%;
+	animation: cc-spin 0.8s linear infinite;
+}
+
+@keyframes cc-spin {
+	to { transform: rotate(360deg); }
+}
+
+/* =============================================
+   Copy-to-clipboard affordance
+   ============================================= */
+.clustova-commerce .cc-copy-btn {
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 8px;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	background: var(--cc-surface);
+	color: var(--cc-muted);
+	font-size: 0.8rem;
+	transition: var(--cc-transition);
+}
+
+.clustova-commerce .cc-copy-btn:hover {
+	border-color: var(--cc-primary);
+	color: var(--cc-primary);
+}
+
+.clustova-commerce .cc-copy-btn.cc-copied {
+	background: var(--cc-success-bg);
+	border-color: var(--cc-success-border);
+	color: #166534;
+}
+
+/* =============================================
+   Utility Classes
+   ============================================= */
+.clustova-commerce .cc-flex {
+	display: flex;
+	align-items: center;
+}
+
+.clustova-commerce .cc-flex-between {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.clustova-commerce .cc-gap-4 { gap: 4px; }
+.clustova-commerce .cc-gap-8 { gap: 8px; }
+.clustova-commerce .cc-gap-12 { gap: 12px; }
+.clustova-commerce .cc-gap-16 { gap: 16px; }
+
+.clustova-commerce .cc-mt-0 { margin-top: 0; }
+.clustova-commerce .cc-mt-4 { margin-top: 4px; }
+.clustova-commerce .cc-mt-12 { margin-top: 12px; }
+.clustova-commerce .cc-mt-16 { margin-top: 16px; }
+.clustova-commerce .cc-mt-20 { margin-top: 20px; }
+.clustova-commerce .cc-mt-24 { margin-top: 24px; }
+
+.clustova-commerce .cc-pt-20 { padding-top: 20px; }
+
+.clustova-commerce .cc-border-top {
+	border-top: 1px solid var(--cc-border);
+}
+
+.clustova-commerce .cc-mono {
+	font-family: monospace;
+	font-size: 12px;
+}
+
+.clustova-commerce .cc-text-muted {
+	color: var(--cc-muted);
+	font-weight: 500;
+}
+
+.clustova-commerce .cc-flex-1 {
+	flex: 1;
+}
+
+/* =============================================
+   Card header right side (status pill + toggle)
+   ============================================= */
+.clustova-commerce .cc-card-header-right {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+/* =============================================
+   Toggle Switch
+   ============================================= */
+.clustova-commerce .cc-switch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: 40px;
+	height: 22px;
+	min-height: 44px;
+	cursor: pointer;
+}
+
+.clustova-commerce .cc-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.clustova-commerce .cc-switch .cc-switch-slider {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	transform: translateY( -50% );
+	cursor: pointer;
+	width: 40px;
+	height: 22px;
+	background: #cbd5e1;
+	border-radius: 999px;
+	transition: background 0.2s ease;
+}
+
+.clustova-commerce .cc-switch .cc-switch-slider::before {
+	content: "";
+	position: absolute;
+	height: 16px;
+	width: 16px;
+	left: 3px;
+	top: 50%;
+	transform: translateY( -50% );
+	background: #ffffff;
+	border-radius: 50%;
+	transition: transform 0.2s ease;
+}
+
+.clustova-commerce .cc-switch input:checked + .cc-switch-slider {
+	background: var( --cc-primary );
+}
+
+.clustova-commerce .cc-switch input:checked + .cc-switch-slider::before {
+	transform: translate( 18px, -50% );
+}
+
+.clustova-commerce .cc-switch input:focus-visible + .cc-switch-slider {
+	outline: 2px solid var( --cc-primary );
+	outline-offset: 2px;
+}
+
+/* =============================================
+   Field Grid — 2-col layout
+   ============================================= */
+.clustova-commerce .cc-field-grid {
+	display: grid;
+	grid-template-columns: repeat( 2, 1fr );
+	gap: 16px;
+	padding: 0;
+	border: none;
+	margin: 0;
+}
+
+@media ( max-width: 768px ) {
+	.clustova-commerce .cc-field-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.clustova-commerce .cc-field-grid .cc-field input,
+.clustova-commerce .cc-field-grid .cc-field select {
+	width: 100%;
+	max-width: 100%;
+}
+
+/* =============================================
+   Password show/hide group
+   ============================================= */
+.clustova-commerce .cc-pass-group {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.clustova-commerce .cc-pass-group input {
+	flex: 1;
+	min-width: 0;
+}
+
+.clustova-commerce .cc-pass-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	min-height: 36px;
+	padding: 0;
+	border: 1px solid var( --cc-border );
+	border-radius: var( --cc-radius-sm );
+	background: var( --cc-surface );
+	color: var( --cc-muted );
+	cursor: pointer;
+	transition: var( --cc-transition );
+	flex-shrink: 0;
+}
+
+.clustova-commerce .cc-pass-toggle:hover {
+	border-color: var( --cc-primary );
+	color: var( --cc-primary );
+}
+
+.clustova-commerce .cc-pass-toggle .dashicons {
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	line-height: 1;
+}
+
+.clustova-commerce .cc-secret-stored {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	border-radius: var( --cc-radius-sm );
+	background: var( --cc-bg );
+	color: var( --cc-muted );
+	font-size: 0.75rem;
+	font-weight: 500;
+	white-space: nowrap;
+	flex-shrink: 0;
+	margin-left: 4px;
+}
+
+/* =============================================
+   Card sub-heading (e.g. "OAuth credentials")
+   ============================================= */
+.clustova-commerce .cc-card-subheading {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var( --cc-text );
+	margin: 20px 0 12px;
+}
+
+.clustova-commerce .cc-description {
+	font-size: 0.8rem;
+	color: var(--cc-muted);
+	margin-top: 4px;
+}
+
+.clustova-commerce .cc-label-small {
+	font-size: 0.8rem;
+	color: var(--cc-muted);
+}
+
+.clustova-commerce .cc-clickable {
+	cursor: pointer;
+}
+
+.clustova-commerce .cc-clickable:hover {
+	opacity: 0.8;
+}
+
+/* =============================================
+   Pagination — count label + page links, top & bottom
+   ============================================= */
+.clustova-commerce .cc-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.clustova-commerce .cc-pagination-top {
+	margin: 0 0 12px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--cc-border);
+}
+
+.clustova-commerce .cc-pagination-bottom {
+	margin: 12px 0 0;
+	padding-top: 12px;
+	border-top: 1px solid var(--cc-border);
+}
+
+.clustova-commerce .cc-pagination-count {
+	font-size: 0.85rem;
+	color: var(--cc-muted);
+}
+
+.clustova-commerce .cc-pagination-links {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	float: none;
+}
+
+.clustova-commerce .cc-pagination-links .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	height: 32px;
+	padding: 0 8px;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	background: var(--cc-surface);
+	color: var(--cc-text);
+	font-size: 0.85rem;
+	line-height: 1;
+	text-decoration: none;
+	transition: var(--cc-transition);
+	box-sizing: border-box;
+}
+
+.clustova-commerce .cc-pagination-links a.page-numbers:hover {
+	border-color: var(--cc-primary);
+	color: var(--cc-primary);
+}
+
+.clustova-commerce .cc-pagination-links .page-numbers.current {
+	background: var(--cc-primary);
+	border-color: var(--cc-primary);
+	color: #fff;
+	font-weight: 600;
+}
+
+.clustova-commerce .cc-pagination-links .page-numbers.dots {
+	border-color: transparent;
+	background: transparent;
+}
+
+/* AJAX results container — dim + ignore clicks while fetching. */
+.clustova-commerce .cc-health-results {
+	position: relative;
+	transition: opacity 0.15s ease;
+}
+
+.clustova-commerce .cc-health-results.is-loading {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+/* =============================================
+   Filter Bar — search + select inline (GEO Health)
+   ============================================= */
+.clustova-commerce .cc-filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: flex-end;
+	padding: 16px;
+	background: var(--cc-surface);
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius);
+	margin-bottom: 16px;
+}
+
+.clustova-commerce .cc-filter-bar-item {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.clustova-commerce .cc-filter-bar-grow {
+	flex: 1 1 220px;
+	min-width: 200px;
+}
+
+.clustova-commerce .cc-filter-bar-item label {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--cc-muted);
+}
+
+/* All interactive controls share one height so the bar reads as a single row. */
+.clustova-commerce .cc-filter-bar-item input[type="search"],
+.clustova-commerce .cc-filter-bar-item input[type="number"],
+.clustova-commerce .cc-filter-bar-item select,
+.clustova-commerce .cc-filter-bar-actions .button {
+	height: 38px;
+	box-sizing: border-box;
+	font-size: 0.9rem;
+	font-family: var(--cc-font-sans);
+	line-height: 1.2;
+}
+
+.clustova-commerce .cc-filter-bar-item input[type="search"],
+.clustova-commerce .cc-filter-bar-item input[type="number"],
+.clustova-commerce .cc-filter-bar-item select {
+	padding: 0 12px;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	color: var(--cc-text);
+	background: var(--cc-surface);
+	transition: var(--cc-transition);
+}
+
+.clustova-commerce .cc-filter-bar-grow input[type="search"] {
+	width: 100%;
+}
+
+.clustova-commerce .cc-filter-bar-item select {
+	min-width: 170px;
+	max-width: 260px;
+}
+
+.clustova-commerce .cc-filter-bar-item input[type="search"]:focus,
+.clustova-commerce .cc-filter-bar-item input[type="number"]:focus,
+.clustova-commerce .cc-filter-bar-item select:focus {
+	border-color: var(--cc-primary);
+	outline: none;
+	box-shadow: 0 0 0 1px var(--cc-primary);
+}
+
+.clustova-commerce .cc-price-range {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.clustova-commerce .cc-price-range input[type="number"] {
+	width: 90px;
+}
+
+.clustova-commerce .cc-price-range-sep {
+	color: var(--cc-muted);
+}
+
+.clustova-commerce .cc-filter-bar-actions {
+	flex-direction: row;
+	align-items: center;
+	gap: 8px;
+}
+
+.clustova-commerce .cc-filter-bar-actions .button {
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+}
+
+.clustova-commerce .cc-filter-bar-actions .cc-filter-reset {
+	color: var(--cc-muted);
+	text-decoration: none;
+}
+
+.clustova-commerce .cc-filter-bar-actions .cc-filter-reset:hover {
+	color: var(--cc-primary);
+}
+
+/* =============================================
+   Sub-tab Navigation (AI Provider Config / Enrichment Actions)
+   ============================================= */
+.clustova-commerce .cc-subtab-nav {
+	display: flex;
+	gap: 4px;
+	border-bottom: 1px solid var(--cc-border);
+	margin-bottom: 24px;
+	padding: 0;
+}
+
+.clustova-commerce .cc-subtab {
+	background: transparent;
+	border: none;
+	border-bottom: 2px solid transparent;
+	color: var(--cc-muted);
+	font-weight: 500;
+	padding: 8px 16px;
+	margin: 0 0 -1px 0;
+	font-size: 0.9rem;
+	transition: var(--cc-transition);
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	font-family: var(--cc-font-sans);
+}
+
+.clustova-commerce .cc-subtab .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+}
+
+.clustova-commerce .cc-subtab:hover {
+	color: var(--cc-primary);
+}
+
+.clustova-commerce .cc-subtab.is-active {
+	color: var(--cc-primary);
+	border-bottom-color: var(--cc-primary);
+	font-weight: 600;
+}
+
+.clustova-commerce .cc-subtab-panel[hidden] {
+	display: none;
+}
+
+/* =============================================
+   Action Row — input + button on one aligned row
+   ============================================= */
+.clustova-commerce .cc-action-row {
+	display: flex;
+	align-items: flex-end;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.clustova-commerce .cc-action-row .cc-field {
+	margin: 0;
+}
+
+/* =============================================
+   Active Summary — violet-tinted info box
+   ============================================= */
+.clustova-commerce .cc-active-summary {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 16px;
+	background: var(--cc-bg);
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	margin-top: 8px;
+	font-size: 0.9rem;
+	color: var(--cc-text);
+	line-height: 1.4;
+}
+
+.clustova-commerce .cc-active-summary .dashicons {
+	color: var(--cc-success);
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+}
+
+/* =============================================
+   Modal Popup - Flat Design
+   ============================================= */
+.clustova-commerce .cc-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.6);
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.clustova-commerce .cc-modal-content {
+	background: var(--cc-surface);
+	width: 90%;
+	max-width: 900px;
+	max-height: 90vh;
+	border-radius: var(--cc-radius-lg);
+	border: 1px solid var(--cc-border);
+	display: flex;
+	flex-direction: column;
+}
+
+.clustova-commerce .cc-modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--cc-border);
+}
+
+.clustova-commerce .cc-modal-header h2 {
+	margin: 0;
+	font-size: 1.25rem;
+	color: var(--cc-text);
+}
+
+.clustova-commerce .cc-modal-close {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px;
+	color: var(--cc-muted);
+	transition: var(--cc-transition);
+}
+
+.clustova-commerce .cc-modal-close:hover {
+	color: var(--cc-danger);
+}
+
+.clustova-commerce .cc-modal-body {
+	padding: 20px;
+	overflow-y: auto;
+	flex: 1;
+}
+
+/* =============================================
+   Surface badges (agent surface branding)
+   ============================================= */
+.clustova-commerce .cc-surface-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.clustova-commerce .cc-surface-chatgpt {
+	background: #10a37f;
+	color: #fff;
+}
+
+.clustova-commerce .cc-surface-claude {
+	background: #d97706;
+	color: #fff;
+}
+
+.clustova-commerce .cc-surface-gemini {
+	background: #4285f4;
+	color: #fff;
+}
+
+.clustova-commerce .cc-surface-copilot {
+	background: #0078d4;
+	color: #fff;
+}
+
+.clustova-commerce .cc-surface-perplexity {
+	background: #20808d;
+	color: #fff;
+}
+
+.clustova-commerce .cc-surface-unknown_agent,
+.clustova-commerce .cc-surface-unknown {
+	background: #6b7280;
+	color: #fff;
+}
+
+/* =============================================
+   Revenue bar chart
+   ============================================= */
+.clustova-commerce .cc-bar-cell {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 120px;
+}
+
+.clustova-commerce .cc-bar {
+	height: 16px;
+	background: var(--cc-primary);
+	border-radius: 2px;
+	min-width: 2px;
+	transition: width 0.3s ease;
+}
+
+.clustova-commerce .cc-bar-value {
+	font-size: 12px;
+	color: var(--cc-muted);
+	white-space: nowrap;
+}
+
+/* =============================================
+   Pro upsell — locked tabs + comparison
+   ============================================= */
+.clustova-commerce .nav-tab.cc-nav-tab-pro {
+	opacity: 0.85;
+}
+.clustova-commerce .cc-pro-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-left: 6px;
+	padding: 1px 8px;
+	font-size: 0.65rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: #fff;
+	background: var(--cc-primary);
+	border-radius: 999px;
+	vertical-align: middle;
+}
+.clustova-commerce .cc-pro-badge .dashicons {
+	font-size: 11px;
+	width: 11px;
+	height: 11px;
+	line-height: 1;
+}
+
+.clustova-commerce .cc-upsell-hero {
+	text-align: center;
+	padding: 32px 24px 28px;
+	margin: -24px -24px 24px;
+	border-radius: var(--cc-radius-lg) var(--cc-radius-lg) 0 0;
+	background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+	border-bottom: 1px solid var(--cc-border);
+}
+.clustova-commerce .cc-upsell-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 12px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--cc-primary);
+	background: #fff;
+	border: 1px solid var(--cc-border);
+	border-radius: 999px;
+}
+.clustova-commerce .cc-upsell-title {
+	margin: 14px 0 8px;
+	font-size: 1.6rem;
+	line-height: 1.25;
+	color: var(--cc-text);
+}
+.clustova-commerce .cc-upsell-body {
+	max-width: 620px;
+	margin: 0 auto 18px;
+	font-size: 0.98rem;
+	color: var(--cc-muted);
+}
+.clustova-commerce .button-hero .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: text-bottom;
+}
+
+.clustova-commerce .cc-upsell-compare-title {
+	margin: 8px 0 12px;
+	font-size: 1.1rem;
+}
+.clustova-commerce .cc-compare-table {
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: var(--cc-radius-sm);
+	overflow: hidden;
+}
+.clustova-commerce .cc-compare-table th,
+.clustova-commerce .cc-compare-table td {
+	padding: 10px 14px;
+}
+.clustova-commerce .cc-compare-table .cc-col-plan {
+	width: 110px;
+	text-align: center;
+}
+.clustova-commerce .cc-compare-table .cc-col-pro {
+	background: #f5f3ff;
+	font-weight: 600;
+}
+.clustova-commerce .cc-compare-table thead .cc-col-pro {
+	color: var(--cc-primary);
+}
+.clustova-commerce .cc-yes {
+	color: #16a34a;
+	font-size: 18px;
+	width: 18px;
+	height: 18px;
+}
+.clustova-commerce .cc-no {
+	color: var(--cc-muted);
+}
+
+.clustova-commerce .cc-upsell-pricing {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--cc-border);
+}
+.clustova-commerce .cc-price-card {
+	flex: 0 0 auto;
+	min-width: 130px;
+	padding: 14px 18px;
+	border: 1px solid var(--cc-border);
+	border-radius: var(--cc-radius-sm);
+	background: var(--cc-surface);
+	text-align: center;
+}
+.clustova-commerce .cc-price-card h4 {
+	margin: 0 0 4px;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--cc-muted);
+}
+.clustova-commerce .cc-price {
+	margin: 0;
+	font-size: 1.7rem;
+	font-weight: 700;
+	color: var(--cc-text);
+}
+.clustova-commerce .cc-price span {
+	font-size: 0.8rem;
+	font-weight: 500;
+	color: var(--cc-muted);
+}
+.clustova-commerce .cc-price-meta {
+	margin: 2px 0 0;
+	font-size: 0.8rem;
+	color: var(--cc-muted);
+}
+.clustova-commerce .cc-upsell-pricing > .button {
+	margin-left: auto;
+}
