@@ -2,9 +2,9 @@
 Contributors: clustova, phpdocs
 Tags: woocommerce, ai, acp, agentic-commerce, product-feed
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,9 @@ Pro features that depend on the license server fail closed — they simply disab
 
 == Changelog ==
 
+= 1.1.4 =
+* Verified compatibility with WordPress 7.1, including plugin activation, admin integration, REST discovery, and WooCommerce-facing hooks.
+
 = 1.1.3 =
 * Fixed the public ACP feed default so a fresh installation serves product data unless the merchant explicitly disables the feed.
 
@@ -119,6 +122,9 @@ Pro features that depend on the license server fail closed — they simply disab
 * Protocol abstraction layer for future protocol adapter support.
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+Adds compatibility with WordPress 7.1.
 
 = 1.1.3 =
 Fixes ACP discovery returning a disabled-feed error on fresh installations.

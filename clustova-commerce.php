@@ -11,7 +11,7 @@
  * Plugin Name:       Clustova Commerce – AI Product Feed for WooCommerce
  * Plugin URI:        https://clustova.com/commerce
  * Description:       Make your WooCommerce store discoverable by AI agents and track every agent-driven sale. Dual-protocol ACP feed, llms.txt, GEO health scoring — free forever.
- * Version:           1.1.3
+ * Version:           1.1.4
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  woocommerce
@@ -24,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const CLUSTOVA_COMMERCE_VERSION = '1.1.3';
+const CLUSTOVA_COMMERCE_VERSION = '1.1.4';
 const CLUSTOVA_COMMERCE_FILE    = __FILE__;
 const CLUSTOVA_COMMERCE_DIR     = __DIR__;
 
