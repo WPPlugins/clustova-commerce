@@ -106,6 +106,7 @@ final class CatalogModel {
 			foreach ( $product->get_available_variations() as $variation_data ) {
 				$var = array(
 					'variation_id' => absint( $variation_data['variation_id'] ?? 0 ),
+					'sku'          => (string) ( $variation_data['sku'] ?? '' ),
 					'attributes'   => (array) ( $variation_data['attributes'] ?? array() ),
 					'price'        => (float) ( $variation_data['display_price'] ?? 0.0 ),
 					'availability' => $variation_data['is_in_stock'] ? 'in_stock' : 'out_of_stock',

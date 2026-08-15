@@ -6,8 +6,10 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'Clustova\\Commerce\\Admin\\Assets' => $baseDir . '/includes/Admin/Assets.php',
     'Clustova\\Commerce\\Admin\\HealthPage' => $baseDir . '/includes/Admin/HealthPage.php',
     'Clustova\\Commerce\\Admin\\Menu' => $baseDir . '/includes/Admin/Menu.php',
+    'Clustova\\Commerce\\Admin\\ProUpsell' => $baseDir . '/includes/Admin/ProUpsell.php',
     'Clustova\\Commerce\\Admin\\Settings' => $baseDir . '/includes/Admin/Settings.php',
     'Clustova\\Commerce\\Discovery\\AcpExporter' => $baseDir . '/includes/Discovery/AcpExporter.php',
     'Clustova\\Commerce\\Discovery\\Adapters\\AcpAdapter' => $baseDir . '/includes/Discovery/Adapters/AcpAdapter.php',

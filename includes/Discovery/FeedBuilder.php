@@ -23,7 +23,14 @@ final class FeedBuilder {
 	 * @return array<string, mixed>
 	 */
 	public function build( string $protocol ): array {
-		$config = get_option( 'clustova_feed_config', array() );
+		$config = wp_parse_args(
+			get_option( 'clustova_feed_config', array() ),
+			array(
+				'max_products'    => 100,
+				'cache_ttl'       => 3600,
+				'enable_acp_feed' => true,
+			)
+		);
 
 		if ( 'acp' === $protocol && empty( $config['enable_acp_feed'] ) ) {
 			return array( 'error' => 'acp_feed_disabled' );

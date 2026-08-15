@@ -21,8 +21,10 @@ class ComposerStaticInit3198003360458a4daefc79bbdc199476
     );
 
     public static $classMap = array (
+        'Clustova\\Commerce\\Admin\\Assets' => __DIR__ . '/../..' . '/includes/Admin/Assets.php',
         'Clustova\\Commerce\\Admin\\HealthPage' => __DIR__ . '/../..' . '/includes/Admin/HealthPage.php',
         'Clustova\\Commerce\\Admin\\Menu' => __DIR__ . '/../..' . '/includes/Admin/Menu.php',
+        'Clustova\\Commerce\\Admin\\ProUpsell' => __DIR__ . '/../..' . '/includes/Admin/ProUpsell.php',
         'Clustova\\Commerce\\Admin\\Settings' => __DIR__ . '/../..' . '/includes/Admin/Settings.php',
         'Clustova\\Commerce\\Discovery\\AcpExporter' => __DIR__ . '/../..' . '/includes/Discovery/AcpExporter.php',
         'Clustova\\Commerce\\Discovery\\Adapters\\AcpAdapter' => __DIR__ . '/../..' . '/includes/Discovery/Adapters/AcpAdapter.php',

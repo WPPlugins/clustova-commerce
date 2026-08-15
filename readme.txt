@@ -4,7 +4,7 @@ Tags: woocommerce, ai, acp, agentic-commerce, product-feed
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,9 @@ Pro features that depend on the license server fail closed — they simply disab
 
 == Changelog ==
 
+= 1.1.3 =
+* Fixed the public ACP feed default so a fresh installation serves product data unless the merchant explicitly disables the feed.
+
 = 1.1.2 =
 * Security: the encryption key for stored secrets is now randomly generated instead of being derived from WordPress authentication keys/salts.
 * Security: the single-product GEO health REST endpoint now requires the `manage_woocommerce` capability instead of being public.
@@ -116,6 +119,9 @@ Pro features that depend on the license server fail closed — they simply disab
 * Protocol abstraction layer for future protocol adapter support.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Fixes ACP discovery returning a disabled-feed error on fresh installations.
 
 = 1.1.2 =
 Security hardening (encryption key generation, REST endpoint permission, JSON-LD escaping) and external-service documentation. Recommended update.
