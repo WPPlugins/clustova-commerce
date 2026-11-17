@@ -1,6 +1,6 @@
 <?php
 /**
- * Encryption support for BYO key storage.
+ * Encryption support for locally stored Pro service credentials.
  *
  * Uses a randomly generated, plugin-specific encryption key (stored in options).
  * It is deliberately NOT derived from WordPress authentication keys/salts — those

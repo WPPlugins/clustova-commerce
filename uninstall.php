@@ -16,6 +16,13 @@ $clustova_options = array(
 	'clustova_acp_export_meta',
 	'clustova_log_level',
 	'clustova_encryption_key',
+	'clustova_chatgpt_feed_settings',
+	'clustova_chatgpt_feed_state',
+	'clustova_chatgpt_feed_published',
+	'clustova_chatgpt_feed_token',
+	'clustova_chatgpt_feed_schedule',
+	'clustova_chatgpt_feed_version',
+	'clustova_chatgpt_feed_lock',
 );
 
 foreach ( $clustova_options as $clustova_option ) {
@@ -27,6 +34,25 @@ foreach ( $clustova_options as $clustova_option ) {
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
 	as_unschedule_all_actions( 'clustova/acp_export' );
 	as_unschedule_all_actions( 'clustova/full_feed_rebuild' );
+	as_unschedule_all_actions( 'clustova/chatgpt_feed_start' );
+	as_unschedule_all_actions( 'clustova/chatgpt_feed_batch' );
+	as_unschedule_all_actions( 'clustova/chatgpt_feed_refresh' );
+}
+
+// Generated ChatGPT product feed files (and the retired ACP export files).
+require_once ABSPATH . 'wp-admin/includes/file.php';
+if ( WP_Filesystem() ) {
+	global $wp_filesystem;
+	$clustova_uploads = wp_upload_dir( null, false );
+	$clustova_dir     = $clustova_uploads['basedir'] . '/clustova-commerce';
+	if ( $wp_filesystem->is_dir( $clustova_dir . '/chatgpt-feed' ) ) {
+		$wp_filesystem->rmdir( $clustova_dir . '/chatgpt-feed', true );
+	}
+	foreach ( array( 'acp-feed.jsonl', 'acp-feed.jsonl.gz' ) as $clustova_file ) {
+		if ( $wp_filesystem->exists( $clustova_dir . '/' . $clustova_file ) ) {
+			$wp_filesystem->delete( $clustova_dir . '/' . $clustova_file );
+		}
+	}
 }
 
 // One-time teardown of the plugin's transients and product meta. Direct,

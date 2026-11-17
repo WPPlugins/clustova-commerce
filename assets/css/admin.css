@@ -1667,3 +1667,9 @@
 .clustova-commerce .cc-upsell-pricing > .button {
 	margin-left: auto;
 }
+.clustova-commerce .cc-product-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+}

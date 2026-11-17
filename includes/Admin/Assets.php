@@ -14,7 +14,9 @@ final class Assets {
 	public function __construct() {}
 
 	public function register(): void {
-		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
+		// Priority 20: after WooCommerce registers its admin styles (priority 10),
+		// so the feed tab can reuse its searchable country select.
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ), 20 );
 	}
 
 	public function enqueue( string $hook_suffix ): void {
@@ -56,6 +58,19 @@ final class Assets {
 			$js_ver,
 			true
 		);
+
+		// ChatGPT feed tab: WooCommerce's searchable select for the country
+		// pickers. Without it the pickers stay plain (multi-)select boxes.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab key used to choose assets.
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		if ( ProductFeedPage::TAB === $tab ) {
+			if ( wp_script_is( 'wc-enhanced-select', 'registered' ) ) {
+				wp_enqueue_script( 'wc-enhanced-select' );
+			}
+			if ( wp_style_is( 'woocommerce_admin_styles', 'registered' ) ) {
+				wp_enqueue_style( 'woocommerce_admin_styles' );
+			}
+		}
 
 		wp_localize_script(
 			'clustova-commerce-admin',

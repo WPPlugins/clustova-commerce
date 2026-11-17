@@ -286,6 +286,10 @@ final class HealthPage {
 							} else {
 								echo '<strong>' . esc_html( $product_name ) . '</strong>';
 							}
+
+							if ( $product_id > 0 ) {
+								$this->render_product_actions( $product_id, $row );
+							}
 							?>
 						</td>
 						<td><strong><?php echo esc_html( (string) ( $row['percentage'] ?? 0 ) ); ?>%</strong></td>
@@ -321,6 +325,61 @@ final class HealthPage {
 			</tbody>
 		</table>
 		<?php
+	}
+
+	/**
+	 * Render integrations supplied by active add-ons for a scored product.
+	 *
+	 * Actions use a small structured contract so this page remains responsible
+	 * for escaping every label, URL, class name, and data attribute it outputs.
+	 *
+	 * @param int                  $product_id WooCommerce product ID.
+	 * @param array<string, mixed> $row        Scored product row.
+	 */
+	private function render_product_actions( int $product_id, array $row ): void {
+		/**
+		 * Filter the actions displayed below a product on the GEO Health page.
+		 *
+		 * @param array<string, array<string, mixed>> $actions    Action definitions.
+		 * @param int                                 $product_id WooCommerce product ID.
+		 * @param array<string, mixed>                $row        Scored product row.
+		 */
+		$actions = apply_filters( 'clustova/geo_health/product_actions', array(), $product_id, $row );
+		if ( ! is_array( $actions ) || empty( $actions ) ) {
+			return;
+		}
+
+		echo '<div class="cc-product-actions">';
+		foreach ( $actions as $action ) {
+			if ( ! is_array( $action ) || empty( $action['label'] ) || empty( $action['url'] ) ) {
+				continue;
+			}
+
+			$classes = array_filter(
+				array_map(
+					'sanitize_html_class',
+					preg_split( '/\s+/', (string) ( $action['class'] ?? 'button button-small' ) ) ?: array()
+				)
+			);
+			$data    = is_array( $action['data'] ?? null ) ? $action['data'] : array();
+
+			printf(
+				'<a href="%s" class="%s"',
+				esc_url( (string) $action['url'] ),
+				esc_attr( implode( ' ', $classes ) )
+			);
+
+			foreach ( $data as $name => $value ) {
+				$name = sanitize_key( (string) $name );
+				if ( 0 !== strpos( $name, 'data-' ) ) {
+					continue;
+				}
+				printf( ' %s="%s"', esc_attr( $name ), esc_attr( (string) $value ) );
+			}
+
+			printf( '>%s</a>', esc_html( (string) $action['label'] ) );
+		}
+		echo '</div>';
 	}
 
 	/**

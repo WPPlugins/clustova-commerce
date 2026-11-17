@@ -129,11 +129,6 @@ final class ProUpsell {
 				'icon'    => 'dashicons-chart-bar',
 				'feature' => 'ads',
 			),
-			'pro-ai'       => array(
-				'label'   => __( 'AI Product Enrichment', 'clustova-commerce' ),
-				'icon'    => 'dashicons-superhero',
-				'feature' => 'ai',
-			),
 		);
 
 		$priority = 100;
@@ -408,7 +403,7 @@ final class ProUpsell {
 	/**
 	 * Render a locked feature teaser: headline + Free-vs-Pro table + CTA.
 	 *
-	 * @param string $feature One of 'ads', 'ai', 'revenue'.
+	 * @param string $feature One of 'ads' or 'revenue'.
 	 */
 	private function render_teaser( string $feature ): void {
 		$headlines = array(
@@ -416,17 +411,13 @@ final class ProUpsell {
 				'title' => __( 'Track agent-driven conversions in your ad platforms', 'clustova-commerce' ),
 				'body'  => __( 'Send AI-agent purchases to Google Analytics 4, Meta Conversions API, and Google Ads so Smart Bidding can optimise for them — server-side, with credentials encrypted at rest.', 'clustova-commerce' ),
 			),
-			'ai'      => array(
-				'title' => __( 'Auto-enrich products for AI shopping agents', 'clustova-commerce' ),
-				'body'  => __( 'Use your own AI provider key (OpenAI, Anthropic, Gemini, OpenRouter) to rewrite thin descriptions and auto-fix GEO issues in the background — no data sent to Clustova.', 'clustova-commerce' ),
-			),
 			'revenue' => array(
 				'title' => __( 'See exactly how much revenue AI agents drive', 'clustova-commerce' ),
 				'body'  => __( 'A revenue dashboard that reconciles agent-driven orders and attributes sales to each AI channel, so you can prove the ROI of agentic commerce.', 'clustova-commerce' ),
 			),
 		);
 
-		$h = $headlines[ $feature ] ?? $headlines['ai'];
+		$h = $headlines[ $feature ] ?? $headlines['ads'];
 		?>
 		<div class="cc-card cc-upsell">
 			<div class="cc-upsell-hero">
@@ -504,11 +495,10 @@ final class ProUpsell {
 		return array(
 			array( 'label' => __( 'ACP product feed', 'clustova-commerce' ), 'free' => true, 'pro' => true ),
 			array( 'label' => __( 'llms.txt + AI-readable schema', 'clustova-commerce' ), 'free' => true, 'pro' => true ),
-			array( 'label' => __( 'GEO health scoring', 'clustova-commerce' ), 'free' => __( 'Rule-based', 'clustova-commerce' ), 'pro' => __( '+ AI auto-fix', 'clustova-commerce' ) ),
+			array( 'label' => __( 'GEO health scoring', 'clustova-commerce' ), 'free' => __( 'Rule-based', 'clustova-commerce' ), 'pro' => __( '+ AI Writer rewrite action', 'clustova-commerce' ) ),
 			array( 'label' => __( 'AI agent channel detection', 'clustova-commerce' ), 'free' => true, 'pro' => true ),
 			array( 'label' => __( 'UCP feed + MCP discovery', 'clustova-commerce' ), 'free' => false, 'pro' => true ),
 			array( 'label' => __( 'Ad-platform conversion tracking (GA4, Meta CAPI, Google Ads)', 'clustova-commerce' ), 'free' => false, 'pro' => true ),
-			array( 'label' => __( 'AI product enrichment (bring your own key)', 'clustova-commerce' ), 'free' => false, 'pro' => true ),
 			array( 'label' => __( 'AI-channel revenue dashboard & reconciliation', 'clustova-commerce' ), 'free' => false, 'pro' => true ),
 			array( 'label' => __( 'Agent hardening + AEO auth', 'clustova-commerce' ), 'free' => false, 'pro' => true ),
 			array( 'label' => __( 'Inventory sync', 'clustova-commerce' ), 'free' => false, 'pro' => true ),

@@ -4,11 +4,11 @@ Tags: woocommerce, ai, acp, agentic-commerce, product-feed
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.4
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Make your WooCommerce store discoverable and measurable for AI agents — ACP product feed, llms.txt, AI-readable schema, and channel detection.
+Make your WooCommerce store discoverable to AI agents: ChatGPT product feed, ACP feed, llms.txt, AI-readable schema, and channel detection.
 
 == Description ==
 
@@ -16,6 +16,7 @@ Clustova Commerce is the free foundation for agentic commerce on WooCommerce. Wh
 
 **Free features:**
 
+* **ChatGPT product feed for Business Hub** — converts your catalog to OpenAI's product feed format (one row per product and variation, CSV or JSON Lines) and gives you a private feed URL to paste into ChatGPT Business Hub. The feed refreshes in the background on a schedule and a few minutes after any product, price, or stock change, and the admin tab lists products that need fixes.
 * **ACP product feed** — serve your catalog in the ACP (Agentic Commerce Protocol) format that ChatGPT and other OpenAI-powered agents consume natively.
 * **llms.txt** — generate and serve an AI-oriented `llms.txt` file describing your store and product catalog so agents can discover your entire range at a glance.
 * **AI-readable product schema** — emit structured product data that extends your existing schema, giving agents rich attributes, stock levels, and pricing without duplicating your SEO markup.
@@ -27,7 +28,7 @@ Clustova Commerce is the free foundation for agentic commerce on WooCommerce. Wh
 * **Dual-protocol UCP feed** — serve a Universal Commerce Protocol feed alongside ACP plus MCP discovery, so your catalog reaches the widest range of AI shopping agents.
 * **Ad-platform conversion tracking** — server-side reconciliation to GA4, Meta Conversions API, and Google Ads so agent-driven sales show up in your ad dashboards and Smart Bidding can optimise for them.
 * **AI-channel revenue dashboard** — track and reconcile revenue and orders driven by each AI agent surface, so you can prove the ROI of agentic commerce.
-* **AI product enrichment (bring your own key)** — use your own OpenAI, Anthropic, Gemini, or OpenRouter key to rewrite thin descriptions and auto-fix GEO issues in the background.
+* **Clustova AI Writer handoff from GEO Health** — when Clustova AI Writer is active, rewrite a scored WooCommerce product through its existing protected rewrite workflow.
 * **Agent-traffic hardening + AEO auth** — protect and authenticate agent traffic so only legitimate AI agents read your feeds.
 * **Inventory sync** — keep stock levels accurate across agent surfaces.
 
@@ -68,7 +69,15 @@ Yes. Clustova Commerce is fully compatible with WooCommerce HPOS and exclusively
 
 = Do I need an API key to use the free plugin? =
 
-No. The free plugin works with no external API keys or accounts. Only the optional Pro AI enrichment feature requires a bring-your-own API key from OpenAI, Anthropic, Gemini, or OpenRouter.
+No. The free plugin works with no external API keys or accounts. Product rewrites are handled separately by Clustova AI Writer when that plugin is installed, connected, and active.
+
+= How do I list my products in ChatGPT? =
+
+Go to **Clustova Commerce → ChatGPT Product Feed** and copy the CSV feed URL. In ChatGPT Business Hub (https://chatgpt.com/business-hub/), claim your business, verify your identity in the Products section, choose to upload products with the hosted URL option, and paste the URL. The feed is generated on your own server; Clustova does not receive your product data.
+
+= Which products are included? =
+
+Published simple products and every enabled variation of variable products, with their own price, stock, image, and options. Hidden, password-protected, grouped, and external/affiliate products are left out, and you can exclude any product or variation on its **ChatGPT Feed** tab. Every row needs a name, price above zero, and image; products missing one are listed in the admin tab so you can fix them.
 
 = What is ACP? =
 
@@ -88,8 +97,16 @@ Pro features that depend on the license server fail closed — they simply disab
 
 == Changelog ==
 
+= 1.2.0 =
+* New: ChatGPT product feed for ChatGPT Business Hub. Generates OpenAI's product feed format (CSV and JSON Lines) with one row per product or variation — price and sale price in "amount CURRENCY" form, availability, variant groups and options, brand, category path, GTIN, MPN, condition, reviews, return policy, and seller details — at a private, rotatable feed URL.
+* New: the feed is generated in background batches (Action Scheduler), so large catalogs never time out. It refreshes on a schedule and a few minutes after product, price, or stock changes, and a partially generated feed is never served.
+* New: "ChatGPT Product Feed" admin tab with feed status, copyable URLs, a list of products that need fixes, a preview of the first rows, and feed settings (seller name, default brand, item IDs, markets, condition, returns, shipping price, refresh interval). Target countries can be any country configured for your feed in Business Hub and default to your store country; prices use your store currency.
+* New: per-product "ChatGPT Feed" tab (exclude, brand, MPN, condition) and per-variation exclude/MPN fields.
+* Removed: the "ACP Ingestion Export" tab and its daily acp-feed.jsonl file, which did not match the current OpenAI feed format. The old scheduled job and files are cleaned up automatically. The public ACP discovery endpoint is unchanged.
+
 = 1.1.4 =
 * Verified compatibility with WordPress 7.1, including plugin activation, admin integration, REST discovery, and WooCommerce-facing hooks.
+* Replaced the Commerce-owned AI enrichment promotion with a GEO Health product-rewrite handoff to Clustova AI Writer.
 
 = 1.1.3 =
 * Fixed the public ACP feed default so a fresh installation serves product data unless the merchant explicitly disables the feed.
@@ -122,6 +139,9 @@ Pro features that depend on the license server fail closed — they simply disab
 * Protocol abstraction layer for future protocol adapter support.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds a ChatGPT Business Hub product feed with a private feed URL, and replaces the old ACP ingestion export file.
 
 = 1.1.4 =
 Adds compatibility with WordPress 7.1.

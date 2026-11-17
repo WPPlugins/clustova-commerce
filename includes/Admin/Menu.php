@@ -9,17 +9,16 @@ namespace Clustova\Commerce\Admin;
 
 defined( 'ABSPATH' ) || exit; // Prevent direct file access.
 
-use Clustova\Commerce\Discovery\AcpExporter;
 
 final class Menu {
 
-	private ?AcpExporter $acp_exporter = null;
+	private ?ProductFeedPage $product_feed_page = null;
 
 	private Settings $settings;
 
-	public function __construct( ?AcpExporter $acp_exporter = null, ?Settings $settings = null ) {
-		$this->acp_exporter = $acp_exporter;
-		$this->settings     = $settings ?? new Settings();
+	public function __construct( ?ProductFeedPage $product_feed_page = null, ?Settings $settings = null ) {
+		$this->product_feed_page = $product_feed_page;
+		$this->settings          = $settings ?? new Settings();
 	}
 
 	public function register(): void {
@@ -64,11 +63,11 @@ final class Menu {
 				'priority' => 20,
 				'render'   => array( $this, 'render_discovery_tab' ),
 			),
-			'acp'       => array(
-				'label'    => __( 'ACP Ingestion Export', 'clustova-commerce' ),
-				'icon'     => 'dashicons-download',
-				'priority' => 50,
-				'render'   => array( $this, 'render_acp_tab' ),
+			ProductFeedPage::TAB => array(
+				'label'    => __( 'ChatGPT Product Feed', 'clustova-commerce' ),
+				'icon'     => 'dashicons-cart',
+				'priority' => 15,
+				'render'   => array( $this, 'render_product_feed_tab' ),
 			),
 		);
 
@@ -163,25 +162,9 @@ final class Menu {
 		<?php
 	}
 
-	public function render_acp_tab(): void {
-		if ( ! $this->acp_exporter ) {
-			return;
+	public function render_product_feed_tab(): void {
+		if ( $this->product_feed_page ) {
+			$this->product_feed_page->render();
 		}
-		?>
-		<div class="cc-card">
-			<div class="cc-card-header">
-				<div>
-					<h2 class="cc-card-title">
-						<span class="dashicons dashicons-download"></span>
-						<?php echo esc_html__( 'ACP Ingestion Export', 'clustova-commerce' ); ?>
-					</h2>
-					<p class="cc-card-desc">
-						<?php echo esc_html__( 'Generate and download a gzipped JSONL product catalogue for ACP ingestion.', 'clustova-commerce' ); ?>
-					</p>
-				</div>
-			</div>
-			<?php $this->acp_exporter->render_admin_section(); ?>
-		</div>
-		<?php
 	}
 }
