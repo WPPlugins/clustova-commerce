@@ -4,7 +4,7 @@ Tags: woocommerce, ai, acp, agentic-commerce, product-feed
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,6 +13,10 @@ Make your WooCommerce store discoverable to AI agents: ChatGPT product feed, ACP
 == Description ==
 
 Clustova Commerce is the free foundation for agentic commerce on WooCommerce. When AI agents like ChatGPT, Gemini, Copilot, and Perplexity search for products to recommend, your store shows up with rich, structured data they can understand and act on.
+
+**Watch the walkthrough:**
+
+https://www.youtube.com/watch?v=0UBLt3S5By0
 
 **Free features:**
 
@@ -97,6 +101,9 @@ Pro features that depend on the license server fail closed — they simply disab
 
 == Changelog ==
 
+= 1.2.1 =
+* Added a video walkthrough to the plugin description. No functional changes.
+
 = 1.2.0 =
 * New: ChatGPT product feed for ChatGPT Business Hub. Generates OpenAI's product feed format (CSV and JSON Lines) with one row per product or variation — price and sale price in "amount CURRENCY" form, availability, variant groups and options, brand, category path, GTIN, MPN, condition, reviews, return policy, and seller details — at a private, rotatable feed URL.
 * New: the feed is generated in background batches (Action Scheduler), so large catalogs never time out. It refreshes on a schedule and a few minutes after product, price, or stock changes, and a partially generated feed is never served.
@@ -139,6 +146,9 @@ Pro features that depend on the license server fail closed — they simply disab
 * Protocol abstraction layer for future protocol adapter support.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Documentation-only update: adds a video walkthrough. No functional changes.
 
 = 1.2.0 =
 Adds a ChatGPT Business Hub product feed with a private feed URL, and replaces the old ACP ingestion export file.
