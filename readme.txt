@@ -2,9 +2,9 @@
 Contributors: clustova, phpdocs
 Tags: woocommerce, ai, acp, agentic-commerce, product-feed
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -101,6 +101,9 @@ Pro features that depend on the license server fail closed — they simply disab
 
 == Changelog ==
 
+= 1.2.2 =
+* Compatibility: tested up to WordPress 7.2. Reviewed against the 7.2 REST API (including CORS handling), admin SVG icon, and jQuery Migrate changes. No functional changes.
+
 = 1.2.1 =
 * Added a video walkthrough to the plugin description. No functional changes.
 
@@ -146,6 +149,9 @@ Pro features that depend on the license server fail closed — they simply disab
 * Protocol abstraction layer for future protocol adapter support.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Declares compatibility with WordPress 7.2. No functional changes.
 
 = 1.2.1 =
 Documentation-only update: adds a video walkthrough. No functional changes.
